@@ -1,6 +1,6 @@
-import { column2camel, jsonSetValue } from '../tools';
-import { PiError } from '../pi-error';
 import { Logger, LogLevel } from 'sitka';
+import { PiError } from '../pi-error';
+import { column2camel, jsonSetValue } from '../tools';
 
 export type PiQueryOptions = {
   /**
@@ -130,7 +130,7 @@ export abstract class PiDatabase {
       if (isArr) params = Object.assign({}, ...params);
       realParams = [];
       const name2index = new Map<string, string>();
-      sql = sql.replace(/:([a-z_][\w.]*)/gi, (paramNameWColon, paramName) => {
+      sql = sql.replace(/(?<!:):([a-z_][\w.]*)/gi, (paramNameWColon, paramName) => {
         if (hasIndex && !useLiteral) {
           const indexes = name2index.get(paramName);
           if (indexes) return indexes;
