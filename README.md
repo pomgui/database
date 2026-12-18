@@ -42,8 +42,8 @@ async work(){
     try{
         const param = {entry: {id: 3}};
         const data = await db.query(`
-            SELECT 
-                e.entry_id "id", e.entry_date, 
+            SELECT
+                e.entry_id "id", e.entry_date,
                 b.benef_id "benef.id", b.name "benef.name"
             FROM ENTRIES e JOIN BENEFICIARIES db ON b.benef_id = e.benef_id
             WHERE entry_id >= :entry.id
@@ -62,13 +62,13 @@ async work(){
 This will print something like:
 
 ```javascript
-[{  id: 3, 
+[{  id: 3,
     entryDate: 2020-08-01T00:00:00.000Z,
     benef: {
         id: 1,
         name: 'John Doe'
     }
-},{  id: 4, 
+},{  id: 4,
     date: 2020-08-02T00:00:00.000Z,
     benef: {
         id: 1,
@@ -95,8 +95,8 @@ async work(){
     try{
         const param = {entry: {id: 3}};
         const data = await db.query(`
-            SELECT 
-                e.entry_id "id", e.entry_date, 
+            SELECT
+                e.entry_id "id", e.entry_date,
                 b.benef_id "benef.id", b.name "benef.name"
             FROM ENTRIES e JOIN BENEFICIARIES db ON b.benef_id = e.benef_id
             WHERE entry_id >= :entry.id
@@ -111,16 +111,17 @@ async work(){
     }
 }
 ```
+
 This will print something like:
 
 ```javascript
-[{  id: 3, 
+[{  id: 3,
     entryDate: 2020-08-01T00:00:00.000Z,
     benef: {
         id: 1,
         name: 'John Doe'
     }
-},{  id: 4, 
+},{  id: 4,
     date: 2020-08-02T00:00:00.000Z,
     benef: {
         id: 1,
@@ -129,9 +130,6 @@ This will print something like:
 }, ...
 ]
 ```
-
-
-
 
 [project-url]: https://github.com/pomgui/database
 [package-image]: https://badge.fury.io/js/@pomgui%2Fdatabase.svg
